@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: kss
+      POSTGRES_PASSWORD: kss
+      POSTGRES_DB: kss
+    ports:
+      - "127.0.0.1:54329:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kss", "-d", "kss"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - kss-db:/var/lib/postgresql/data
+
+volumes:
+  kss-db:

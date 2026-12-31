@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+  word-break: keep-all;
+}
+
+/* A plain look for the sample pages. Tailwind classes win over it. */
+@layer base {
+  main {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  a {
+    text-decoration: underline;
+  }
+  button {
+    border: 1px solid;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+}
