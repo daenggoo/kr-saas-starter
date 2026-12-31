@@ -70,7 +70,8 @@ npm run dev          # http://localhost:3210
 - "API 개별 연동 키"의 클라이언트 키(`test_ck_`로 시작)를 `NEXT_PUBLIC_TOSS_CLIENT_KEY`에,
   시크릿 키(`test_sk_`로 시작)를 `TOSS_SECRET_KEY`에 넣는다. 보안 키와 주문서형·결제창형 연동 키(`test_gck_`로 시작)는 넣지 않는다.
 - 테스트 키로는 실제 돈이 나가지 않는다. 카드 등록 창에는 국내에서 발급한 카드 번호의 앞 6~8자리만 실제와 같게 넣으면 된다.
-  나머지 번호, 유효기간, 생년월일은 임의로 넣어도 된다. 본인인증 번호는 `000000`이다.
+  나머지 번호, 유효기간, 생년월일은 임의로 넣어도 된다. 본인인증 화면이 나오면 `000000`을 넣는다.
+  `NOT_SUPPORTED_CARD_TYPE` 오류가 나오면 다른 카드의 앞자리로 다시 해 본다.
 - `NEXT_PUBLIC_TOSS_CLIENT_KEY`를 바꾸면 `npm run build`를 다시 해야 한다. `npm run dev`는 재시작만 하면 된다.
 
 ## 결제 흐름
@@ -111,6 +112,7 @@ docker compose exec db psql -U kss -d kss -c "UPDATE subscription SET next_charg
 - 토스페이먼츠에 자동결제를 신청한다. 추가 심사와 계약이 필요하고, 정기 구독형 서비스가 아니면 쓸 수 없다. 끝나면 라이브 키로 바꾼다.
 - 테스트로 만든 구독과 카드 정보를 DB에서 지운다.
 - `BETTER_AUTH_URL`을 서비스 주소로 바꾸고, 카카오 앱에도 그 주소의 리다이렉트 URI를 등록한다.
+- nginx 같은 프록시 뒤에 두면 `Host` 헤더를 그대로 넘긴다(`proxy_set_header Host $host;`). 넘기지 않으면 구독 해지 버튼이 동작하지 않는다.
 - `BILLING_KEY_SECRET`을 DB와 다른 곳에 보관한다. 잃어버리면 모든 사용자가 카드를 다시 등록해야 한다.
 - 자동 청구 주소를 하루에 한 번 부르는 작업을 등록한다. Vercel 예약 작업은 `CRON_SECRET`을 같은 헤더로 보내 준다.
 
